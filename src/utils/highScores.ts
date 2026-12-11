@@ -2,7 +2,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import type { CategoryId, HighScores } from '@/src/types/game';
 
-const STORAGE_KEY = 'pasaparola.highScores.v1';
+const STORAGE_KEY = 'bilgi-carki.highScores.v1';
 
 export async function loadHighScores(): Promise<HighScores> {
   try {

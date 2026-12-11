@@ -1,6 +1,6 @@
-# Pasaparola
+# Bilgi Çarkı
 
-Türkçe çok kategorili Pasaparola tarzı bilgi yarışması MVP’si. Expo (TypeScript) + Expo Router.
+Türkçe çok kategorili harf çarkı bilgi yarışması MVP’si. Expo (TypeScript) + Expo Router.
 
 ## Özellikler
 

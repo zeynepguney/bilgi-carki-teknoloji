@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "Pasaparola",
-    "slug": "pasaparola",
+    "name": "Bilgi Çarkı",
+    "slug": "bilgi-carki",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "pasaparola",
+    "scheme": "bilgi-carki",
     "userInterfaceStyle": "light",
     "ios": {
       "supportsTablet": true

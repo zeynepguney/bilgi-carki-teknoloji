@@ -21,7 +21,7 @@ export function ResultsScreen() {
 
   const categoryTitle = useMemo(() => {
     const found = CATEGORIES.find((item) => item.id === categoryId);
-    return found?.title ?? 'Pasaparola';
+    return found?.title ?? 'Bilgi Çarkı';
   }, [categoryId]);
 
   if (!result) {
