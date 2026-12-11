@@ -1,16 +1,16 @@
 import type { CategoryId, Question, TurkishLetter } from '@/src/types/game';
 import { TURKISH_LETTERS } from '@/src/types/game';
 
-import { genelKulturQuestions } from './genelKultur';
-import { sporQuestions } from './spor';
-import { tarihQuestions } from './tarih';
+import { derinOgrenmeQuestions } from './derinOgrenme';
+import { makineOgrenmesiQuestions } from './makineOgrenmesi';
+import { pythonQuestions } from './python';
 import { yapayZekaQuestions } from './yapayZeka';
 
 const BY_CATEGORY: Record<Exclude<CategoryId, 'mega-tur'>, Question[]> = {
-  tarih: tarihQuestions,
+  python: pythonQuestions,
+  'makine-ogrenmesi': makineOgrenmesiQuestions,
+  'derin-ogrenme': derinOgrenmeQuestions,
   'yapay-zeka': yapayZekaQuestions,
-  spor: sporQuestions,
-  'genel-kultur': genelKulturQuestions,
 };
 
 function pickOnePerLetter(pool: Question[]): Question[] {
@@ -34,10 +34,10 @@ function pickOnePerLetter(pool: Question[]): Question[] {
 export function getQuestionsForCategory(categoryId: CategoryId): Question[] {
   if (categoryId === 'mega-tur') {
     const pool = [
-      ...tarihQuestions,
+      ...pythonQuestions,
+      ...makineOgrenmesiQuestions,
+      ...derinOgrenmeQuestions,
       ...yapayZekaQuestions,
-      ...sporQuestions,
-      ...genelKulturQuestions,
     ];
     return pickOnePerLetter(pool);
   }
@@ -46,8 +46,8 @@ export function getQuestionsForCategory(categoryId: CategoryId): Question[] {
 }
 
 export {
-  genelKulturQuestions,
-  sporQuestions,
-  tarihQuestions,
+  derinOgrenmeQuestions,
+  makineOgrenmesiQuestions,
+  pythonQuestions,
   yapayZekaQuestions,
 };

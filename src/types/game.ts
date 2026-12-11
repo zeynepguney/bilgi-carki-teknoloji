@@ -1,8 +1,8 @@
 export type CategoryId =
-  | 'tarih'
+  | 'python'
+  | 'makine-ogrenmesi'
+  | 'derin-ogrenme'
   | 'yapay-zeka'
-  | 'spor'
-  | 'genel-kultur'
   | 'mega-tur';
 
 export type LetterState =
@@ -117,33 +117,33 @@ export const GAME_DURATION_SECONDS = 150;
 
 export const CATEGORIES: CategoryMeta[] = [
   {
-    id: 'tarih',
-    title: 'Tarih',
-    subtitle: 'Osmanlı’dan Cumhuriyet’e',
+    id: 'python',
+    title: 'Python',
+    subtitle: 'Dil, sözdizim ve ekosistem',
+    accent: '#1D4ED8',
+  },
+  {
+    id: 'makine-ogrenmesi',
+    title: 'Makine Öğrenmesi',
+    subtitle: 'Modeller, metrikler, veri',
+    accent: '#0F766E',
+  },
+  {
+    id: 'derin-ogrenme',
+    title: 'Derin Öğrenme',
+    subtitle: 'Sinir ağları ve mimariler',
     accent: '#B45309',
   },
   {
     id: 'yapay-zeka',
     title: 'Yapay Zeka',
-    subtitle: 'Algoritmalar ve veri',
+    subtitle: 'Ajanlar, dil ve üretim',
     accent: '#0369A1',
-  },
-  {
-    id: 'spor',
-    title: 'Spor',
-    subtitle: 'Sahadan olimpiyata',
-    accent: '#15803D',
-  },
-  {
-    id: 'genel-kultur',
-    title: 'Genel Kültür',
-    subtitle: 'Bilgi dağarcığı turu',
-    accent: '#7C3AED',
   },
   {
     id: 'mega-tur',
     title: 'Mega Tur',
-    subtitle: 'Karışık kategoriler',
+    subtitle: 'Python, ML, DL ve YZ karışık',
     accent: '#BE123C',
   },
 ];

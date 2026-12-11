@@ -35,7 +35,7 @@ export function HomeScreen() {
     <SafeAreaView style={styles.safe} edges={['top', 'bottom']}>
       <ScrollView contentContainerStyle={styles.content}>
         <View style={styles.hero}>
-          <Text style={styles.eyebrow}>Türkçe bilgi yarışması</Text>
+          <Text style={styles.eyebrow}>Yazılım ve yapay zeka turu</Text>
           <Text style={styles.title}>Bilgi Çarkı</Text>
           <Text style={styles.lead}>
             Harf harf ilerle, 150 saniyede mümkün olduğunca çok doğru yakala.
