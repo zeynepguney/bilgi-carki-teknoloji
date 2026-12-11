@@ -1,38 +1,7 @@
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
-import { colors } from '@/src/theme/colors';
-import type { LetterSlot, LetterState } from '@/src/types/game';
-
-const STATE_STYLES: Record<
-  LetterState,
-  { bg: string; fg: string; border: string }
-> = {
-  pending: {
-    bg: colors.pendingSoft,
-    fg: colors.inkMuted,
-    border: colors.pending,
-  },
-  active: {
-    bg: colors.activeSoft,
-    fg: colors.active,
-    border: colors.active,
-  },
-  correct: {
-    bg: colors.successSoft,
-    fg: colors.success,
-    border: colors.success,
-  },
-  wrong: {
-    bg: colors.dangerSoft,
-    fg: colors.danger,
-    border: colors.danger,
-  },
-  passed: {
-    bg: colors.warningSoft,
-    fg: colors.warning,
-    border: colors.warning,
-  },
-};
+import { letterStateTones } from '@/src/theme/letterTones';
+import type { LetterSlot } from '@/src/types/game';
 
 interface LetterWheelProps {
   slots: LetterSlot[];
@@ -47,7 +16,7 @@ export function LetterWheel({ slots }: LetterWheelProps) {
         contentContainerStyle={styles.row}
       >
         {slots.map((slot) => {
-          const tone = STATE_STYLES[slot.state];
+          const tone = letterStateTones[slot.state];
           return (
             <View
               key={slot.letter}

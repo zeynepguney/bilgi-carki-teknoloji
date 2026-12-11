@@ -10,6 +10,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { colors } from '@/src/theme/colors';
+import { answerOutcomeTones } from '@/src/theme/letterTones';
 import { CATEGORIES, type CategoryId } from '@/src/types/game';
 import { outcomeLabel } from '@/src/utils/gameEngine';
 import { getLatestResult } from '@/src/utils/resultStore';
@@ -64,22 +65,37 @@ export function ResultsScreen() {
 
         <Text style={styles.section}>Cevap özeti</Text>
         <View style={styles.list}>
-          {result.answers.map((item) => (
-            <View key={item.letter} style={styles.row}>
-              <Text style={styles.letter}>{item.letter}</Text>
-              <View style={styles.rowBody}>
-                <Text style={styles.outcome}>
-                  {outcomeLabel(item.outcome)}
-                </Text>
-                <Text style={styles.answerLine}>
-                  Doğru: {item.correctAnswer}
-                </Text>
-                {item.userAnswer ? (
-                  <Text style={styles.userLine}>Sen: {item.userAnswer}</Text>
-                ) : null}
+          {result.answers.map((item) => {
+            const tone = answerOutcomeTones[item.outcome];
+            return (
+              <View key={item.letter} style={styles.row}>
+                <View
+                  style={[
+                    styles.letterChip,
+                    {
+                      backgroundColor: tone.bg,
+                      borderColor: tone.border,
+                    },
+                  ]}
+                >
+                  <Text style={[styles.letter, { color: tone.fg }]}>
+                    {item.letter}
+                  </Text>
+                </View>
+                <View style={styles.rowBody}>
+                  <Text style={[styles.outcome, { color: tone.fg }]}>
+                    {outcomeLabel(item.outcome)}
+                  </Text>
+                  <Text style={styles.answerLine}>
+                    Doğru: {item.correctAnswer}
+                  </Text>
+                  {item.userAnswer ? (
+                    <Text style={styles.userLine}>Sen: {item.userAnswer}</Text>
+                  ) : null}
+                </View>
               </View>
-            </View>
-          ))}
+            );
+          })}
         </View>
 
         <View style={styles.actions}>
@@ -180,17 +196,17 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.border,
   },
-  letter: {
+  letterChip: {
     width: 36,
     height: 36,
     borderRadius: 18,
-    textAlign: 'center',
-    textAlignVertical: 'center',
-    lineHeight: 36,
+    borderWidth: 2,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  letter: {
+    fontSize: 16,
     fontWeight: '900',
-    backgroundColor: colors.primarySoft,
-    color: colors.primary,
-    overflow: 'hidden',
   },
   rowBody: {
     flex: 1,
@@ -198,7 +214,6 @@ const styles = StyleSheet.create({
   },
   outcome: {
     fontWeight: '800',
-    color: colors.ink,
   },
   answerLine: {
     color: colors.inkMuted,

@@ -13,6 +13,9 @@ export const colors = {
   dangerSoft: '#FEE2E2',
   warning: '#EA580C',
   warningSoft: '#FFEDD5',
+  /** Unanswered / blank on results — yellow, distinct from orange pass. */
+  blank: '#A16207',
+  blankSoft: '#FEF08A',
   active: '#2563EB',
   activeSoft: '#FEF08A',
   pending: '#A8A29E',
