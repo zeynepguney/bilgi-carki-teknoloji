@@ -80,7 +80,7 @@ export interface GameResultSummary {
     prompt: string;
     correctAnswer: string;
     userAnswer?: string;
-    outcome: 'correct' | 'wrong' | 'blank';
+    outcome: 'correct' | 'wrong' | 'blank' | 'passed';
   }>;
 }
 

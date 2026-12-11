@@ -129,11 +129,13 @@ export function buildResultSummary(params: {
   elapsedSeconds: number;
 }): GameResultSummary {
   const answers = params.slots.map((slot) => {
-    let outcome: 'correct' | 'wrong' | 'blank';
+    let outcome: GameResultSummary['answers'][number]['outcome'];
     if (slot.state === 'correct') {
       outcome = 'correct';
     } else if (slot.state === 'wrong') {
       outcome = 'wrong';
+    } else if (slot.state === 'passed') {
+      outcome = 'passed';
     } else {
       outcome = 'blank';
     }
@@ -149,7 +151,9 @@ export function buildResultSummary(params: {
 
   const correct = answers.filter((item) => item.outcome === 'correct').length;
   const wrong = answers.filter((item) => item.outcome === 'wrong').length;
-  const blank = answers.filter((item) => item.outcome === 'blank').length;
+  const blank = answers.filter(
+    (item) => item.outcome === 'blank' || item.outcome === 'passed',
+  ).length;
 
   return {
     categoryId: params.categoryId,
@@ -162,12 +166,16 @@ export function buildResultSummary(params: {
   };
 }
 
-export function outcomeLabel(outcome: 'correct' | 'wrong' | 'blank'): string {
+export function outcomeLabel(
+  outcome: GameResultSummary['answers'][number]['outcome'],
+): string {
   switch (outcome) {
     case 'correct':
       return 'Doğru';
     case 'wrong':
       return 'Yanlış';
+    case 'passed':
+      return 'Pas';
     default:
       return 'Boş';
   }
