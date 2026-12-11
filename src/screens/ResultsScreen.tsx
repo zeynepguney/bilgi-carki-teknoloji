@@ -22,7 +22,7 @@ export function ResultsScreen() {
 
   const categoryTitle = useMemo(() => {
     const found = CATEGORIES.find((item) => item.id === categoryId);
-    return found?.title ?? 'Bilgi Çarkı';
+    return found?.title ?? 'Bilgi Çarkı Teknoloji';
   }, [categoryId]);
 
   if (!result) {

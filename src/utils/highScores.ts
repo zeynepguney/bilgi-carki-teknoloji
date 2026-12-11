@@ -3,7 +3,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { CATEGORIES, type CategoryId, type HighScores } from '@/src/types/game';
 
 /** Bumped when category ids change so stale scores are not shown under new names. */
-const STORAGE_KEY = 'bilgi-carki.highScores.v2';
+const STORAGE_KEY = 'bilgi-carki-teknoloji.highScores.v2';
 const LEGACY_STORAGE_KEYS = [
   'bilgi-carki.highScores.v1',
   'pasaparola.highScores.v1',

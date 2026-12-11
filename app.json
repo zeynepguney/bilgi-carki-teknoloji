@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "Bilgi Çarkı",
-    "slug": "bilgi-carki",
+    "name": "Bilgi Çarkı Teknoloji",
+    "slug": "bilgi-carki-teknoloji",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "bilgi-carki",
+    "scheme": "bilgi-carki-teknoloji",
     "userInterfaceStyle": "light",
     "ios": {
       "supportsTablet": true
