@@ -42,7 +42,7 @@ export function GameScreen() {
 
   const categoryId: CategoryId = isCategoryId(rawCategoryId)
     ? rawCategoryId
-    : 'genel-kultur';
+    : 'python';
 
   const category = CATEGORIES.find((item) => item.id === categoryId)!;
 

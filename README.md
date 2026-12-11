@@ -1,10 +1,10 @@
 # Bilgi Çarkı
 
-Türkçe çok kategorili harf çarkı bilgi yarışması MVP’si. Expo (TypeScript) + Expo Router.
+Yazılım ve yapay zeka odaklı Türkçe harf çarkı bilgi yarışması MVP’si. Expo (TypeScript) + Expo Router.
 
 ## Özellikler
 
-- Kategoriler: Tarih, Yapay Zeka, Spor, Genel Kültür, Mega Tur
+- Kategoriler: Python, Makine Öğrenmesi, Derin Öğrenme, Yapay Zeka, Mega Tur
 - 26 harflik Türkçe alfabe çarkı (pending / active / correct / wrong / passed)
 - 150 saniye süre, Pas sonrası tur sonu tekrar
 - Türkçe duyarlı cevap eşleştirme (`tr-TR`, İ/i, I/ı, alternatifler)
